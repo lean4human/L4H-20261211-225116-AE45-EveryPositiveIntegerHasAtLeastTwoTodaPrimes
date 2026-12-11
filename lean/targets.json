@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225116-AE45-EveryPositiveIntegerHasAtLeastTwoTodaPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, the number of its Toda primes satisfies $t(n) \\ge 2$.",
+          "title": "Every Positive Integer Has at Least Two Toda Primes",
+          "value": "This bound would strengthen the existence question attributed to Roman Mikhailov. The paper derives a bound of two for integers coprime to five under a further conjecture. The uniform bound would also cover multiples of five."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，它的 Toda 素数个数满足 $t(n) \\ge 2$。",
+          "title": "每个正整数至少有两个 Toda 素数",
+          "value": "这一结论将加强原文归于 Roman Mikhailov 的存在性问题。论文在另一猜想的前提下证明，与五互素的正整数至少有两个 Toda 素数。统一下界也将覆盖五的正倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "Conjecture One dot Three on page two of Toda primes. The definition is Definition One dot One on page one.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean proposed the bound of two Toda primes. He attributes the earlier existence question to Roman Mikhailov.",
+        "revision": "ec5cd623697edfb2536e555d079c7f247f524969",
+        "sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237"
+      },
+      "state": "preparing",
+      "target_digest": "6c9bce773f1f8303522b2334e2bffa8881f960b45614fd525fd7c5fd5ae37f07"
+    }
+  }
 }
