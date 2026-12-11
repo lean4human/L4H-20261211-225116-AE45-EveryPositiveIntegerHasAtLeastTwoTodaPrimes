@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero lies outside the antecedent. The least positive integer, one, lies inside the quantifier and satisfies the antecedent.",
+      "clause": "positive-input",
+      "conclusion": "Each admissible input must satisfy the two-prime lower bound for its own Toda-prime set.",
+      "definitions": "Positive integer inputs have unique natural representatives with the same multiplication and order.",
+      "dependencies": "The outer clause uses the usual order and natural numbers from Mathlib. This input restriction adds no assumption from the paper’s other conjectures.",
+      "hypotheses": "Strict positivity is the sole outer hypothesis and appears explicitly on the left of the implication.",
+      "nonvacuity": "The input one meets the antecedent and the original Table One shows its Toda primes as three and five.",
+      "quantifiers": "The universal quantifier ranges over every natural number satisfying strict positivity, matching every positive integer in the conjecture.",
+      "scope_and_credit": "The universal positive input is the domain used by Stephen McKean in his own Conjecture One dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The primality test excludes zero and one. Oddness excludes two, so every candidate prime has a positive predecessor.",
+      "clause": "odd-prime",
+      "conclusion": "Each applicable prime can contribute one element to the set, and the filter excludes every even or composite candidate.",
+      "definitions": "Natural primality and oddness jointly match the first two membership conditions of the Toda-prime definition.",
+      "dependencies": "Natural primality and parity in Mathlib supply the predicates. The remaining membership tests are conjuncts of the same filter.",
+      "hypotheses": "A candidate must also satisfy the predecessor divisibility and quotient coprimality conditions to be counted.",
+      "nonvacuity": "Both three and five pass the odd-prime condition and are Toda primes for the input one, as shown in the original table.",
+      "quantifiers": "The filter considers candidate primes individually for each universally quantified positive input.",
+      "scope_and_credit": "The odd-prime restriction comes directly from McKean’s Definition One dot One and applies to every counted element.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive for an odd prime. The four-times-input numerator is positive throughout the outer domain.",
+      "clause": "exact-coprime-quotient",
+      "conclusion": "The conjunction requires both the divisibility relation in the stated direction and coprimality with the exact quotient.",
+      "definitions": "The predecessor divides four times the input with zero remainder. The coprimality predicate requires greatest common divisor one with the quotient.",
+      "dependencies": "The natural divisibility and coprimality predicates and natural division in Mathlib express the ordinary arithmetic of the definition.",
+      "hypotheses": "The odd-prime requirement gives a positive predecessor. The divisibility requirement guarantees that natural division is exact.",
+      "nonvacuity": "At input one, the predecessors of three and five divide four and yield the quotients two and one, respectively, each coprime to its prime.",
+      "quantifiers": "The two conditions are tested for each candidate odd prime at the same positive input.",
+      "scope_and_credit": "McKean’s Definition One dot One supplies both conditions and the target preserves the stated quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Four times the input plus one is included by the strictly larger exclusive endpoint. Every admissible prime is at or below that included value.",
+      "clause": "cardinality-bound",
+      "conclusion": "The inequality places two below or equal to the count and hence demands at least two distinct Toda primes.",
+      "definitions": "The cardinality of the filtered finite set is the count of the Toda-prime set in the manuscript and the paper.",
+      "dependencies": "The range, filter and cardinality operations are supplied by Mathlib. Predecessor divisibility gives the range bound for every positive input.",
+      "hypotheses": "Positive input and positive dividing predecessor guarantee that the predecessor is at most four times the input.",
+      "nonvacuity": "The original Table One lists exactly two Toda primes for the input one. The lower bound includes equality.",
+      "quantifiers": "For every positive input, the bound counts all distinct primes passing the same filter for that input.",
+      "scope_and_credit": "The unconditional bound of two is McKean’s Conjecture One dot Three. The earlier question attributed to Mikhailov asks for at least one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c667648487b20f28097ec0c67357820d2227e3c7d3015ebf0866f08f29eefd1",
+  "repository": "lean4human/L4H-20261211-225116-AE45-EveryPositiveIntegerHasAtLeastTwoTodaPrimes",
+  "reviewer_operation": "site-review-WYmdGBqDpSn3qNqgAMbmuBXj-uR_l67jJaR-MiP-GKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and Conjecture One dot Three state the same unconditional two-prime lower bound for every positive integer. Definition One dot One supplies all four prime membership conditions and identifies the count with set cardinality. Positivity of the input and the prime predecessor ensures that a dividing predecessor is at most four times the input, so the finite range retains every candidate, including its possible upper endpoint. Exact natural division gives the same quotient as integer division in the definition. A finite set counts each qualifying prime once. The one-prime question, the conditional theorem, and the two Bernoulli-denominator assertions have their own source locations and distinct obligations.",
+  "source_digest": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237",
+  "target_id": "proposition"
+}

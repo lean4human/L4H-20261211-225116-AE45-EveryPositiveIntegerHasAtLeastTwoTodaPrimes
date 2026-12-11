@@ -24,6 +24,30 @@
           "value": "这一结论将加强原文归于 Roman Mikhailov 的存在性问题。论文在另一猜想的前提下证明，与五互素的正整数至少有两个 Toda 素数。统一下界也将覆盖五的正倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "One is included and zero is outside the hypothesis. Odd primes start at three. The exclusive range endpoint is one above the largest possible predecessor-divisibility candidate.",
+        "correspondence": {
+          "conclusion": "For each positive input the set has cardinality at least two, so two distinct primes must meet every membership condition.",
+          "correspondence": "A positive integer has a unique positive natural representative. The filtered range captures each and every Toda prime, and its cardinality gives the count in the paper.",
+          "definitions": "Each allowed prime is odd, its predecessor divides four times the input, and the resulting exact quotient is coprime to the prime. The count is the cardinality of the resulting set.",
+          "hypotheses": "The outer integer input is strictly positive. The prime, oddness, divisibility and coprimality conditions determine membership in the set being counted.",
+          "reviewer": "site-review-WYmdGBqDpSn3qNqgAMbmuBXj-uR_l67jJaR-MiP-GKM",
+          "scope": "The submitted proposition covers the entire unconditional conjecture, including positive multiples of five. The other conjectures and conditional lower bounds in the paper have separate scopes.",
+          "source_statement": "McKean states in Conjecture One dot Three that every positive integer has at least two Toda primes, using the set and count from Definition One dot One."
+        },
+        "dependencies": "The statement uses Mathlib natural-number arithmetic, primality, oddness, coprimality and finite-set cardinality. It assumes no additional conjecture.",
+        "domains": "The input ranges over positive naturals, representing positive integers. The odd prime candidates and their positive exact quotients also lie in the naturals.",
+        "evidence": {
+          "audit_sha256": "573f7168b8e18f8af3aa39a9c1fbb0ed15533e98a1e72803b5400ccd484eaee2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c667648487b20f28097ec0c67357820d2227e3c7d3015ebf0866f08f29eefd1"
+        },
+        "nonvacuity": "The input one satisfies the positivity hypothesis. The first row of the paper’s table exhibits three and five as its Toda primes.",
+        "preparer": "site-publication-ec5cd623697edfb2536e555d079c7f247f524969",
+        "reviewer": "site-review-WYmdGBqDpSn3qNqgAMbmuBXj-uR_l67jJaR-MiP-GKM",
+        "source_sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237",
+        "target_digest": "6c9bce773f1f8303522b2334e2bffa8881f960b45614fd525fd7c5fd5ae37f07"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "ec5cd623697edfb2536e555d079c7f247f524969",
         "sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c9bce773f1f8303522b2334e2bffa8881f960b45614fd525fd7c5fd5ae37f07"
     }
   }
