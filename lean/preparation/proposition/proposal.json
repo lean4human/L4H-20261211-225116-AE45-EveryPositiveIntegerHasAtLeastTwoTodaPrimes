@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$",
+      "id": "positive-input",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $T(n)$ be the set of odd primes $p$ for which",
+      "id": "odd-prime",
+      "lean_fragment": "p.Prime ∧ Odd p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np-1 \\mid 4n\n\\qquad\\text{and}\\qquad\n\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1.\n$$\nThe divisibility condition makes the quotient an integer.",
+      "id": "exact-coprime-quotient",
+      "lean_fragment": "p - 1 ∣ 4 * n ∧\n        Nat.Coprime p (4 * n / (p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, the number of its Toda primes satisfies $t(n) \\ge 2$.",
+      "id": "cardinality-bound",
+      "lean_fragment": "2 ≤ ((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧\n        Nat.Coprime p (4 * n / (p - 1))).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec5cd623697edfb2536e555d079c7f247f524969",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture as a cardinality bound on a finite set, retaining the original divisibility and coprimality conditions. Positivity ensures that the finite range includes every Toda prime of the input.",
+      "credit": "Stephen McKean proposed the two-prime bound in his 2025 preprint Toda primes. He attributes the earlier one-prime question to Roman Mikhailov and cites Alexey Milovanov's MathOverflow post.",
+      "motivation": "A Toda prime is an odd prime whose predecessor divides four times the input with a quotient coprime to the prime. McKean asks for a second such prime for every positive integer, sharpening the earlier existence question.",
+      "statement": "For every positive integer $n$, the number of its Toda primes satisfies $t(n) \\ge 2$.",
+      "title": "Every Positive Integer Has at Least Two Toda Primes"
+    },
+    "zh": {
+      "contribution": "Lean 目标以有限集合的基数表达猜想，保留原定义中的整除和互素条件。输入的正性保证有限范围涵盖该整数的所有 Toda 素数。",
+      "credit": "斯蒂芬·麦基恩在二零二五年的预印本《Toda primes》中提出至少有两个 Toda 素数的猜想。他将较早的单个素数存在性问题归于罗曼·米哈伊洛夫，并引用阿列克谢·米洛瓦诺夫的 MathOverflow 帖子。",
+      "motivation": "Toda 素数是这样的奇素数，它减一后整除输入的四倍，且所得商与该素数互素。麦基恩猜想每个正整数都至少有两个这样的素数，强化了此前的存在性问题。",
+      "statement": "对每个正整数 $n$，它的 Toda 素数个数满足 $t(n) \\ge 2$。",
+      "title": "每个正整数至少有两个 Toda 素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225116-AE45-EveryPositiveIntegerHasAtLeastTwoTodaPrimes",
+  "review_scope": {
+    "boundary_cases": "One is included and zero is outside the hypothesis. Odd primes start at three. The exclusive range endpoint is one above the largest possible predecessor-divisibility candidate.",
+    "correspondence": {
+      "conclusion": "For each positive input the set has cardinality at least two, so two distinct primes must meet every membership condition.",
+      "correspondence": "A positive integer has a unique positive natural representative. The filtered range captures each and every Toda prime, and its cardinality gives the count in the paper.",
+      "definitions": "Each allowed prime is odd, its predecessor divides four times the input, and the resulting exact quotient is coprime to the prime. The count is the cardinality of the resulting set.",
+      "hypotheses": "The outer integer input is strictly positive. The prime, oddness, divisibility and coprimality conditions determine membership in the set being counted.",
+      "reviewer": "site-review-WYmdGBqDpSn3qNqgAMbmuBXj-uR_l67jJaR-MiP-GKM",
+      "scope": "The submitted proposition covers the entire unconditional conjecture, including positive multiples of five. The other conjectures and conditional lower bounds in the paper have separate scopes.",
+      "source_statement": "McKean states in Conjecture One dot Three that every positive integer has at least two Toda primes, using the set and count from Definition One dot One."
+    },
+    "dependencies": "The statement uses Mathlib natural-number arithmetic, primality, oddness, coprimality and finite-set cardinality. It assumes no additional conjecture.",
+    "domains": "The input ranges over positive naturals, representing positive integers. The odd prime candidates and their positive exact quotients also lie in the naturals.",
+    "nonvacuity": "The input one satisfies the positivity hypothesis. The first row of the paper’s table exhibits three and five as its Toda primes.",
+    "preparer": "site-publication-ec5cd623697edfb2536e555d079c7f247f524969",
+    "reviewer": "site-review-WYmdGBqDpSn3qNqgAMbmuBXj-uR_l67jJaR-MiP-GKM",
+    "source_sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237",
+    "target_digest": "6c9bce773f1f8303522b2334e2bffa8881f960b45614fd525fd7c5fd5ae37f07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "Conjecture One dot Three on page two of Toda primes. The definition is Definition One dot One on page one.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean proposed the bound of two Toda primes. He attributes the earlier existence question to Roman Mikhailov.",
+    "revision": "ec5cd623697edfb2536e555d079c7f247f524969",
+    "sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237"
+  },
+  "source_digest": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237",
+  "sources": {
+    "README.md": {
+      "sha256": "009dc418cfd6892e456a43079a718bfcd8b23e4cfbcbe701b7201260ca4e5237"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    2 ≤ ((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧\n        Nat.Coprime p (4 * n / (p - 1))).card\n",
+    "state": "preparing",
+    "target_digest": "6c9bce773f1f8303522b2334e2bffa8881f960b45614fd525fd7c5fd5ae37f07"
+  },
+  "target_id": "proposition"
+}
